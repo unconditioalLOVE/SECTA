@@ -396,10 +396,13 @@ $('bGrp').onclick=e=>{const pick=v=>()=>{ui.col=v;uiSave();uiSync();render()};
 
 /* run */
 // Never request a screen wake lock: allow the device to sleep normally.
-function dim(on){const b=$('blackout');b.classList.toggle('on',on);document.body.classList.toggle('dimmed',on);document.querySelector('meta[name="theme-color"]').content=on?'#000000':'#101216';$('s-run').inert=on;if(on)b.focus({preventScroll:true});else if(document.activeElement===b)b.blur();if(!on&&cur&&cur.phase==='run')paintRun(Date.now())}
+function dim(on){const b=$('blackout');b.classList.toggle('on',on);document.body.classList.toggle('dimmed',on);document.querySelector('meta[name="theme-color"]').content=on?'#000000':'#101216';$('s-run').inert=on;if(on){stopClockSweep();b.focus({preventScroll:true})}else if(document.activeElement===b)b.blur();if(!on&&cur&&cur.phase==='run')paintRun(Date.now())}
 $('bDim').onclick=()=>{if(cur&&cur.phase==='run')dim(true)};$('blackout').onclick=()=>{dim(false);resumeAudio();tick()};
-let deadlineTimer=0,paintTimer=0;
-function stopPaint(){clearInterval(paintTimer);paintTimer=0}
+let deadlineTimer=0,paintTimer=0,clockFrame=0;
+function stopClockSweep(){if(clockFrame)cancelAnimationFrame(clockFrame);clockFrame=0}
+function canSweep(){return cur&&cur.phase==='run'&&cur.t.clock&&CKR&&!document.hidden&&!document.body.classList.contains('dimmed')}
+function startClockSweep(){if(clockFrame||!canSweep())return;const frame=()=>{clockFrame=0;if(!canSweep())return;const d=new Date(),a=(d.getSeconds()+d.getMilliseconds()/1000)*6;CKR.S.setAttribute('transform','rotate('+a.toFixed(3)+' 100 100)');clockFrame=requestAnimationFrame(frame)};clockFrame=requestAnimationFrame(frame)}
+function stopPaint(){clearInterval(paintTimer);paintTimer=0;stopClockSweep()}
 function startPaint(){if(!paintTimer&&!document.hidden&&cur&&cur.phase!=='end')paintTimer=setInterval(()=>{if(!document.hidden&&cur&&cur.phase!=='end')tick()},250)}
 function scheduleDeadline(){clearTimeout(deadlineTimer);deadlineTimer=0;if(!cur||cur.paused||!['pre','run'].includes(cur.phase)||cur.hold)return;deadlineTimer=setTimeout(()=>{deadlineTimer=0;tick();if(cur&&!cur.paused&&['pre','run'].includes(cur.phase)&&!cur.hold&&!deadlineTimer)scheduleDeadline()},Math.max(15,cur.end-Date.now()));}
 function stopTicking(){stopPaint();clearTimeout(deadlineTimer);deadlineTimer=0;cancelAnimationFrame(raf);raf=0}
@@ -426,7 +429,7 @@ function tick(){if(!cur)return;const now=Date.now();
 function runTick(now){const r=cur.end-now;
  if(r<=0){finish();return}
  if(!document.hidden&&!document.body.classList.contains('dimmed'))paintRun(now)}
-function paintRun(now){if(!cur||cur.phase!=='run')return;const r=Math.max(0,cur.paused?cur.rem:cur.end-now);if(cur.t.clock)liveClock(now);else{$('runClock').hidden=true;$('runRing').hidden=false;$('runT').textContent=fmt(Math.ceil(r/1000));$('runP').style.strokeDashoffset=C*(r/cur.total)}}
+function paintRun(now){if(!cur||cur.phase!=='run')return;const r=Math.max(0,cur.paused?cur.rem:cur.end-now);if(cur.t.clock)liveClock(now);else{stopClockSweep();$('runClock').hidden=true;$('runRing').hidden=false;$('runT').textContent=fmt(Math.ceil(r/1000));$('runP').style.strokeDashoffset=C*(r/cur.total)}}
 function finish(){if(!cur)return;stopTicking();cur.phase='end';dim(false);scClear();persist();notify();$('endName').textContent=cur.t.name;show('s-end');alarmOn();
  if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(e){}}
 function home(){stopTicking();alarmOff();cur=null;dim(false);scClear();try{localStorage.removeItem('secta.r')}catch(e){}show('s-home');render()}
@@ -444,14 +447,14 @@ function liveClock(now){
  if(!CKR){
   const ticks=Array.from({length:60},(_,i)=>`<line x1="100" y1="12" x2="100" y2="${i%5?16:22}" stroke="${i%5?'#59616b':'#b4bcc6'}" stroke-width="${i%5?.8:1.6}" transform="rotate(${i*6} 100 100)"/>`).join('');
   const nums=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<text x="${(100+66*Math.sin(a)).toFixed(2)}" y="${(100-66*Math.cos(a)).toFixed(2)}" dominant-baseline="central" text-anchor="middle">${i||12}</text>`}).join('');
-  e.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="現在時刻と終了予定の短針を示すアナログ時計"><circle cx="100" cy="100" r="99" fill="#14181d" stroke="#2c333b" stroke-width="1.5"/>${ticks}<g font-size="15" fill="#c9cfd6" font-weight="400">${nums}</g><line class="ckGhost" id="ckGH" x1="100" y1="106" x2="100" y2="49" stroke="#e6a3a6" stroke-width="7" stroke-linecap="round" opacity=".76"/><g stroke="#f2f4f6" stroke-linecap="round"><line id="ckH" x1="100" y1="108" x2="100" y2="56" stroke-width="4.5"/><line id="ckM" x1="100" y1="110" x2="100" y2="26" stroke-width="3"/></g><line id="ckS" x1="100" y1="114" x2="100" y2="23" stroke="#a1acb8" stroke-width="1" stroke-linecap="round"/><circle cx="100" cy="100" r="3.5" fill="#f2f4f6"/></svg><div class="ckInfo"><span><small><i style="background:#f2f4f6"></i>現在時刻</small><b id="ckNow"></b></span><span><small><i style="background:#e6a3a6"></i>終了予定</small><b class="endTime" id="ckEnd"></b></span></div><div style="text-align:center"><span class="ckPz">中断中</span></div>`;
+  e.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="現在時刻と終了予定の短針を示すアナログ時計"><circle cx="100" cy="100" r="99" fill="#14181d" stroke="#2c333b" stroke-width="1.5"/>${ticks}<g font-size="15" fill="#c9cfd6" font-weight="400">${nums}</g><line class="ckGhost" id="ckGH" x1="100" y1="108" x2="100" y2="56" stroke="#e6a3a6" stroke-width="4.5" stroke-linecap="round" opacity=".76"/><g stroke="#f2f4f6" stroke-linecap="round"><line id="ckH" x1="100" y1="108" x2="100" y2="56" stroke-width="4.5"/><line id="ckM" x1="100" y1="110" x2="100" y2="26" stroke-width="3"/></g><line id="ckS" x1="100" y1="114" x2="100" y2="23" stroke="#a1acb8" stroke-width="1" stroke-linecap="round"/><circle cx="100" cy="100" r="3.5" fill="#f2f4f6"/></svg><div class="ckInfo"><span><small><i style="background:#f2f4f6"></i>現在時刻</small><b id="ckNow"></b></span><span><small><i style="background:#e6a3a6"></i>終了予定</small><b class="endTime" id="ckEnd"></b></span></div><div style="text-align:center"><span class="ckPz">中断中</span></div>`;
   CKR={};['GH','H','M','S','Now','End'].forEach(k=>CKR[k]=$('ck'+k));
  }
  e.hidden=false;r.hidden=true;
  const endTs=cur.paused?now+cur.rem:cur.end;
- const ang=ts=>{const d=new Date(ts),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;return{h:h*30,m:m*6,s:s*6}};
+ const ang=ts=>{const d=new Date(ts),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;return{h:h*30,m:m*6,s:s*6}};
  const n=ang(now),en=ang(endTs),rot=(el,a)=>el.setAttribute('transform','rotate('+a.toFixed(2)+' 100 100)');
- rot(CKR.H,n.h);rot(CKR.M,n.m);rot(CKR.S,n.s);rot(CKR.GH,en.h);CKR.GH.style.visibility=cur.paused?'hidden':'visible';
+ rot(CKR.H,n.h);rot(CKR.M,n.m);if(!clockFrame)rot(CKR.S,n.s);startClockSweep();rot(CKR.GH,en.h);CKR.GH.style.visibility=cur.paused?'hidden':'visible';
  CKR.Now.textContent=hms(now);CKR.End.textContent=cur.paused?'中断中':hm(endTs)
 }
 function showPre(){const st=cur.end+(cur.t.trans==='f4'&&B[4]?B[4].duration*1000:0);clockView('pre',null);const h='開始 '+hm(st)+'<br>終了予定 '+hm(st+cur.t.sec*1000),e=$('preInfo');if(e.innerHTML!==h)e.innerHTML=h}
