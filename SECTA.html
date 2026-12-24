@@ -407,15 +407,31 @@ function bgWav(seconds,clips,volume){
 }
 function bgKind(t){if(!audible())return [];if(t.mode==='k')return [5,6];if(t.trans==='f4')return [5];const a=t.alarm||(set.alarm?set.sound:'off');return a==='f5'?[5]:a==='bell'?['bell']:[]}
 function bgElement(){if(!bgMedia){bgMedia=new Audio();bgMedia.preload='auto';bgMedia.setAttribute('playsinline','');bgMedia.hidden=true;document.body.appendChild(bgMedia)}return bgMedia}
-function bgRelease(){
+// Request lock-screen media playback only while an alarm track owns the session.
+let previousSession=null;
+function requestPlayback(){
+ if(!appleMobile||previousSession!==null)return;
+ try{
+  const session=navigator.audioSession;
+  if(!session||session.type==='playback')return;
+  const old=session.type;
+  session.type='playback';
+  previousSession=old;
+ }catch(_){}
+}
+function bgRelease(keepSession=false){
  bgGeneration++;bg=null;
  if(bgMedia&&bgURL){bgMedia.onended=null;bgMedia.onerror=null;bgMedia.onplaying=null;bgMedia.onloadedmetadata=null;bgMedia.pause();bgMedia.removeAttribute('src');bgMedia.load()}
  if(bgURL){URL.revokeObjectURL(bgURL);bgURL=null}
+ if(!keepSession&&previousSession!==null){
+  try{if(navigator.audioSession.type==='playback')navigator.audioSession.type=previousSession}catch(_){}
+  previousSession=null;
+ }
 }
 function bgPrime(){
  if(!cur||!bgKind(cur.t).length)return;
  // Unlock the same media element during the user's Start tap (no audible sound).
- if(!bg&&(!bgMedia||!bgMedia.getAttribute('src'))){try{const a=bgElement();bgURL=URL.createObjectURL(bgWav(.15,[],1));a.src=bgURL;a.play().catch(()=>{})}catch(_){}}
+ if(!bg&&(!bgMedia||!bgMedia.getAttribute('src'))){try{requestPlayback();const a=bgElement();bgURL=URL.createObjectURL(bgWav(.15,[],1));a.src=bgURL;a.play().catch(()=>{})}catch(_){}}
 }
 function bgArm(session,deadline){
  if(!session||cur!==session||session.paused||!bgKind(session.t).length)return;
@@ -423,17 +439,24 @@ function bgArm(session,deadline){
  const id=++bgGeneration;
  const arm=()=>{
   if(id!==bgGeneration||cur!==session||session.paused||session.phase==='end'||Date.now()>=deadline)return;
-  const clips=bgKind(session.t).map(k=>bgClips[k]);if(!clips.length||clips.some(b=>!b))return;
-  bgRelease();try{
+  const clips=bgKind(session.t).map(k=>bgClips[k]);if(!clips.length||clips.some(b=>!b)){bgRelease();return}
+  bgRelease(true);try{
+   requestPlayback();
    const delay=Math.max(0,(deadline-Date.now())/1000),a=bgElement();
    bgURL=URL.createObjectURL(bgWav(delay,clips,level()));
    const plan={session,deadline,offset:Math.ceil(delay*BG_RATE)/BG_RATE,started:false,ended:false,failed:false};
    bg=plan;a.src=bgURL;
    a.onplaying=()=>{if(bg===plan){plan.started=true;plan.failed=false}};
    a.onended=()=>{if(bg===plan){plan.ended=true;if(cur===session&&cur.phase==='run'&&!cur.paused&&Date.now()>=cur.end)tick();if(bg===plan&&session.phase==='end')bgRelease()}};
-   a.onerror=()=>{if(bg===plan)plan.failed=true};
+   const failed=()=>{
+    if(bg!==plan||plan.failed)return;
+    plan.failed=true;
+    bgRelease();
+    toast('ロック中の再生を開始できません。画面を開いたままご利用ください。');
+   };
+   a.onerror=failed;
    a.onloadedmetadata=()=>{if(bg!==plan)return;const target=plan.offset-(deadline-Date.now())/1000;if(target>0&&target<plan.offset&&Math.abs(a.currentTime-target)>.25)try{a.currentTime=target}catch(_){}};
-   a.play().catch(()=>{if(bg===plan)plan.failed=true});
+   a.play().catch(failed);
   }catch(_){bgRelease()}
  };
  const clips=bgKind(session.t).map(k=>bgClips[k]);if(clips.every(Boolean))arm();else bgLoad().then(arm);
