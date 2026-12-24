@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#101216">
 <title>SECTA</title>
-<meta name="secta-version" content="v6">
+<meta name="secta-version" content="v6.3">
 <link rel="apple-touch-icon" href="1353800E-0584-49E3-AA1C-7862E45F7ECF.png">
 <link rel="icon" href="1353800E-0584-49E3-AA1C-7862E45F7ECF.png">
 <style>
@@ -217,7 +217,7 @@ body.dimmed{background:#000}
   <div class="listHeader"><span class="listHeading">タイマー</span><div class="filters"><button id="bSort">新規作成順</button><button id="bGrp">色別</button></div></div>
   <div class="list" id="list"></div>
   <div class="bar"><button id="bChk" style="flex:none;padding:0 20px;font-size:20px" aria-label="音の確認"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button><button id="bAdd" style="flex:none;padding:0 20px;font-size:20px;display:none">＋</button><button class="primary" id="bNew">＋ 新規タイマー</button></div>
-  <div class="dev">Developed by unconditionalLOVE · v6</div>
+  <div class="dev">Developed by unconditionalLOVE · v6.3</div>
  </div>
 </section>
 
@@ -266,7 +266,7 @@ body.dimmed{background:#000}
  <div class="wl" style="margin-top:8px"><span>時間</span><span>分</span><span>秒</span></div>
  <div class="wheels"><div class="wh" id="wH"></div><div class="wh" id="wM"></div><div class="wh" id="wS"></div><div class="wbar"></div></div>
  <div class="optionsGroup"><div id="gN"><div class="optionRow graceRow"><label for="fGr">猶予時間</label><input type="range" id="fGr" min="0" max="25" step="1" value="3"><output><span id="fGv">3</span> 秒</output></div>
- <div class="optionRow audioRow"><label>猶予アラーム</label><div class="seg" id="fTrans"><button data-v="none">なし</button><button data-v="f7">温音</button><button data-v="f4">回答はじめ</button></div></div>
+ <div class="optionRow audioRow"><label>開始アラーム</label><div class="seg" id="fTrans"><button data-v="none">なし</button><button data-v="f7">温音</button><button data-v="f4">回答はじめ</button></div></div>
  <div class="optionRow audioRow"><label>終了アラーム</label><div class="seg" id="fAl"><button data-v="off">なし</button><button data-v="bell">ベル</button><button data-v="f5">回答やめ</button></div></div></div>
  <div id="gK"><div class="optionRow"><label>開始前の説明を省略</label><div class="seg" id="fSk"><button data-v="0">OFF</button><button data-v="1">ON</button></div></div></div>
  <div class="optionRow clockOption"><label>時計表示</label><div class="seg" id="fClock" role="group" aria-label="時計表示"><button type="button" data-v="0">デジタル</button><button type="button" data-v="1">アナログ</button></div></div></div>
@@ -309,7 +309,7 @@ function swatches(){const s=$('fSw');s.innerHTML='';COLORS.forEach(c=>{const b=d
 function openEd(id){editId=id;delArm=false;const t=timers.find(x=>x.id===id);
  $('edTitle').textContent=t?'タイマーを編集':'新規タイマー';
  $('fName').value=t?t.name:'';setHMS(t?t.sec:0);
- $('fGr').value=t?t.grace:3;$('fGv').textContent=$('fGr').value;fColor=t?t.color:'#83a7c6';fS=t&&t.skip?'1':'0';fM=t&&t.mode||'n';fT=t&&t.trans||'none';fF=t&&t.f6===false?'0':'1';fA=t?(t.alarm||(set.alarm?set.sound:'off')):'off';fClock=!!(t&&t.clock);edSync();
+ $('fGr').value=t?t.grace:3;$('fGv').textContent=$('fGr').value;fColor=t?t.color:'#83a7c6';fS=t&&t.skip?'1':'0';fM=t&&t.mode||'n';fT=t?(t.trans||'none'):'f7';fF=t&&t.f6===false?'0':'1';fA=t?(t.alarm||(set.alarm?set.sound:'off')):'off';fClock=!!(t&&t.clock);edSync();
  $('edDel').parentNode.style.display=t?'':'none';$('edDel').textContent='削除';colSync();$('edSheet').classList.add('on');setHMS(t?t.sec:0)}
 let topT=null;
 function barSync(){const b=$('bNew'),a=$('bAdd');topT=ui.sort==='custom'?(order().find(x=>!x.hdr)||null):null;
@@ -385,7 +385,7 @@ function bgLoad(){
   const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)return;
   const ctx=new OC(1,BG_RATE*2,BG_RATE);
   const decode=async k=>{const raw=atob(V[k]),u=Uint8Array.from(raw,c=>c.charCodeAt(0));return await new Promise((ok,no)=>ctx.decodeAudioData(u.buffer,ok,no))};
-  await Promise.all([5,6].map(async k=>{try{bgClips[k]=await decode(k)}catch(_){}}));
+  await Promise.all([4,5,6,7].map(async k=>{try{bgClips[k]=await decode(k)}catch(_){}}));
   once(ctx,1);bgClips.bell=await ctx.startRendering();
  })().catch(()=>{});
  return bgReady;
@@ -428,26 +428,38 @@ function bgRelease(keepSession=false){
   previousSession=null;
  }
 }
+// Keep both cues on a single media timeline even if iOS suspends JS.
+function startKey(t){return t.mode==='k'?0:t.trans==='f4'?4:t.trans==='f7'?7:0}
+function timerTrack(delay,clips,cue,lead){
+ if(!cue)return bgWav(delay,clips,level());
+ const intro=bgWav(lead,[cue],level());
+ if(!clips.length)return intro;
+ const track=bgWav(delay,clips,level());
+ const at=44+Math.ceil(lead*BG_RATE);
+ const size=Math.min(Math.ceil(cue.duration*BG_RATE),Math.ceil(delay*BG_RATE)-Math.ceil(lead*BG_RATE));
+ return new Blob([track.slice(0,at),intro.slice(at,at+size),track.slice(at+size)],{type:'audio/wav'});
+}
 function bgPrime(){
- if(!cur||!bgKind(cur.t).length)return;
+ if(!cur||!audible()||(!startKey(cur.t)&&!bgKind(cur.t).length))return;
  // Unlock the same media element during the user's Start tap (no audible sound).
  if(!bg&&(!bgMedia||!bgMedia.getAttribute('src'))){try{requestPlayback();const a=bgElement();bgURL=URL.createObjectURL(bgWav(.15,[],1));a.src=bgURL;a.play().catch(()=>{})}catch(_){}}
 }
-function bgArm(session,deadline){
- if(!session||cur!==session||session.paused||!bgKind(session.t).length)return;
- if(bg&&bg.session===session&&bg.deadline===deadline&&!bg.failed&&bgMedia&&!bgMedia.paused)return;
+function bgArm(session,deadline,cue=null){
+ if(!session||cur!==session||session.paused||!audible()||(!cue&&!bgKind(session.t).length))return;
+ if(bg&&bg.session===session&&bg.deadline===deadline&&!bg.failed&&bgMedia&&(bg.ended||!bgMedia.paused))return;
  const id=++bgGeneration;
  const arm=()=>{
   if(id!==bgGeneration||cur!==session||session.paused||session.phase==='end'||Date.now()>=deadline)return;
-  const clips=bgKind(session.t).map(k=>bgClips[k]);if(!clips.length||clips.some(b=>!b)){bgRelease();return}
+  const clips=bgKind(session.t).map(k=>bgClips[k]);if((!cue&&!clips.length)||clips.some(b=>!b)){bgRelease();return}
   bgRelease(true);try{
    requestPlayback();
    const delay=Math.max(0,(deadline-Date.now())/1000),a=bgElement();
-   bgURL=URL.createObjectURL(bgWav(delay,clips,level()));
-   const plan={session,deadline,offset:Math.ceil(delay*BG_RATE)/BG_RATE,started:false,ended:false,failed:false};
+   const lead=Math.max(0,delay-session.total/1000-(session.introMs||0)/1000);
+   bgURL=URL.createObjectURL(timerTrack(delay,clips,cue,lead));
+   const plan={session,deadline,cueOnly:!clips.length,offset:Math.ceil(delay*BG_RATE)/BG_RATE,started:false,ended:false,failed:false};
    bg=plan;a.src=bgURL;
    a.onplaying=()=>{if(bg===plan){plan.started=true;plan.failed=false}};
-   a.onended=()=>{if(bg===plan){plan.ended=true;if(cur===session&&cur.phase==='run'&&!cur.paused&&Date.now()>=cur.end)tick();if(bg===plan&&session.phase==='end')bgRelease()}};
+   a.onended=()=>{if(bg===plan){plan.ended=true;if(plan.cueOnly){bgRelease();return}if(cur===session&&cur.phase==='pre')tick();if(cur===session&&cur.phase==='run'&&!cur.paused&&Date.now()>=cur.end)tick();if(bg===plan&&session.phase==='end')bgRelease()}};
    const failed=()=>{
     if(bg!==plan||plan.failed)return;
     plan.failed=true;
@@ -462,7 +474,7 @@ function bgArm(session,deadline){
  const clips=bgKind(session.t).map(k=>bgClips[k]);if(clips.every(Boolean))arm();else bgLoad().then(arm);
 }
 function bgAtEnd(){
- const p=bg,a=bgMedia;if(!p||p.session!==cur||p.deadline!==cur.end||p.failed||!p.started)return false;
+ const p=bg,a=bgMedia;if(!p||p.cueOnly||p.session!==cur||p.deadline!==cur.end||p.failed||!p.started)return false;
  // A completed or still-playing track owns the ending sound: prevent double playback.
  return p.ended||a.currentTime>=p.offset||(!a.paused&&a.currentTime>=p.offset-2);
 }
@@ -529,8 +541,25 @@ function stopTicking(){stopPaint();clearTimeout(deadlineTimer);deadlineTimer=0;c
 function ring(id,c){$(id).style.setProperty('--c',c)}
 function start(t){dim(false);bgRelease();stopAudio();t.used=Date.now();save();stopTicking();const k=t.mode==='k';
  cur={t,phase:k?'seq':'pre',end:Date.now()+(k?0:t.grace)*1000,paused:false,rem:0,total:t.sec*1000};if(!k)persist();else{try{localStorage.removeItem('secta.r')}catch(e){}}
- if(k||t.trans==="f4"||t.trans==="f7"){unlock();loadAll()}
- if(k||t.trans==='f4')bgPrime();else{if(bgKind(t).some(key=>!bgClips[key]))bgPrime();bgArm(cur,cur.end+cur.total)}
+ if(k){unlock();loadAll()}
+ if(k)bgPrime();
+ else if(audible()&&startKey(t)){
+  const session=cur,key=startKey(t);
+  const prepare=()=>{
+   if(cur!==session||session.phase!=='pre')return;
+   session.hold=0;
+   const cue=bgClips[key];
+   if(cue&&audible()){
+    session.introMs=key===4?cue.duration*1000:0;
+    session.end+=session.introMs;
+    session.hasCue=true;
+    persist();
+    bgArm(session,session.end+session.total,cue);
+   }
+  };
+  if([key,...bgKind(t)].every(i=>bgClips[i]))prepare();
+  else{bgPrime();session.hold=1;bgLoad().then(()=>{if(cur===session){prepare();loop()}})}
+ }else bgArm(cur,cur.end+cur.total);
  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
  ring('preRing',t.color);ring('runRing',t.color);ring('endRing',t.color);
  $('preName').textContent=t.name;$('preTitle').textContent=t.name;$('runTitle').textContent=t.name;clockView('pre',null);clockView('run',null);$('preInfo').innerHTML='';$('bPause').textContent='中断';$('s-run').classList.remove('paused');show('s-pre');syncClockButton();startPaint();
@@ -541,11 +570,11 @@ function start(t){dim(false);bgRelease();stopAudio();t.used=Date.now();save();st
 function startRun(pe){if(!cur||!['pre','seq'].includes(cur.phase))return;clockView('pre',null);$('preSkip').style.display='none';cur.phase='run';cur.hold=0;cur.total=cur.t.sec*1000;cur.end=pe+cur.total;cur.startAt=pe;persist();showInfo();syncClockButton();$('runP').style.strokeDashoffset=C;show('s-run');bgArm(cur,cur.end);runTick(Date.now());scheduleDeadline()}
 function loop(){tick();scheduleDeadline();startPaint()}
 function tick(){if(!cur)return;const now=Date.now();
- if(cur.phase==='pre'){if(!document.hidden)showPre();const r=cur.end-now;
-  if(r<=0){const tr=cur.t.trans==='f7'&&V[7]?'f7':cur.t.trans==='f4'?'f4':'none';
+ if(cur.phase==='pre'){if(cur.hold)return;if(!document.hidden)showPre();const r=cur.end-now;
+  if(r<=0){if(cur.hasCue){startRun(cur.end);return}const tr=cur.t.trans==='f7'&&V[7]?'f7':cur.t.trans==='f4'?'f4':'none';
    if(tr==='f4'){if(!cur.hold){cur.hold=1;$('preN').textContent='0';$('preP').style.strokeDashoffset=0;const session=cur;loadAll().then(()=>{if(cur===session&&cur.phase==='pre')playBuf(4,()=>{if(cur===session&&cur.phase==='pre')startRun(Date.now())})})}}
    else{if(tr==='f7'){const session=cur,id=tok;loadAll().then(()=>{if(id===tok&&cur===session&&cur.phase==='run')playBuf(7)})}startRun(cur.end)}}
-  else if(!document.hidden){$('preN').textContent=Math.ceil(r/1000);$('preP').style.strokeDashoffset=C*(r/(cur.t.grace*1000))}}
+  else if(!document.hidden){$('preN').textContent=Math.ceil(Math.max(0,r-(cur.introMs||0))/1000);$('preP').style.strokeDashoffset=C*(Math.max(0,r-(cur.introMs||0))/Math.max(1,cur.t.grace*1000))}}
  else if(cur.phase==='run'){if(!cur.paused)runTick(now);else if(!document.hidden&&!document.body.classList.contains('dimmed'))paintRun(now)}}
 function runTick(now){const r=cur.end-now;
  if(r<=0){finish();return}
