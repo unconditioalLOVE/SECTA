@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101216">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7">
 <title>SECTA</title>
-<meta name="secta-version" content="v6.3">
+<meta name="secta-version" content="v6.4">
 <link rel="apple-touch-icon" href="1353800E-0584-49E3-AA1C-7862E45F7ECF.png">
 <link rel="icon" href="1353800E-0584-49E3-AA1C-7862E45F7ECF.png">
 <style>
@@ -207,6 +207,118 @@ body.dimmed{background:#000}
 #s-score header h1{letter-spacing:.04em}
 /* V5: distinguish Common Test timers without changing list layout */
 #s-home .card.k{box-shadow:inset 0 0 0 1.5px #c1d9ed}
+
+/* v6.4 — quiet, native iOS-inspired interface; focused dark timer */
+:root{
+ --bg:#f2f2f7;--card:#fff;--card2:#e5e5ea;--line:#d1d1d6;
+ --tx:#1c1c1e;--sub:#636366;--acc:#1c1c1e;--blue:#1c1c1e;
+ color-scheme:light;
+}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.screen{background:var(--bg);color:var(--tx)}
+.wrap{max-width:560px;padding:0 20px}
+.homeHeader{padding:22px 0 24px}
+.homeHeader h1{font-size:25px;font-weight:650;letter-spacing:.10em;color:var(--tx)}
+.utilities{gap:2px}
+.iconBtn{color:var(--tx);background:transparent;border-radius:999px;min-height:44px!important}
+#bMute.on{color:#1c1c1e;background:#e5e5ea}
+.listHeader{margin:0 0 12px;align-items:center}
+.listHeading{font-size:29px;letter-spacing:-.045em;font-weight:700}
+.filters{gap:8px}
+#bSort,#bGrp{background:none;color:var(--sub);font-size:12px!important;padding:0 3px!important;min-height:44px!important}
+#bGrp.on2{background:transparent;color:#1c1c1e;font-weight:650}
+.list{gap:0;overscroll-behavior-y:contain;padding:0 0 12px}
+.wrap2{border-radius:0;background:#fff;overflow:hidden;position:relative}
+.wrap2:first-of-type{border-radius:15px 15px 0 0}
+.wrap2:last-of-type{border-radius:0 0 15px 15px}
+.wrap2:only-child{border-radius:15px}
+.wrap2+.wrap2::before{content:'';display:block;position:absolute;z-index:2;pointer-events:none;top:0;left:16px;right:16px;border-top:1px solid #e5e5ea}
+.card,.card.k,#s-home .card.k{background:#fff;border:0;border-radius:0;box-shadow:none;padding:0 9px 0 16px;gap:0;min-height:76px}
+.card .main{min-height:76px;gap:13px;padding-right:8px}
+.dot{height:36px;width:5px;border-radius:3px;box-shadow:inset 0 0 0 1px #0002}
+.nm{font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.4}
+.gr{font-size:12px;color:#707075;margin-top:3px}
+.tm{font-size:25px;font-weight:400;color:#1c1c1e;letter-spacing:-.055em}
+.edit{color:#8e8e93;width:40px}
+.card .main:active,.edit:active{background:#f2f2f7}
+.gh{font-size:12px;font-weight:600;letter-spacing:0;color:#636366;padding:20px 4px 9px}
+.gh2 .gn{font-size:14px}
+.del{background:#ff3b30;color:white}
+.empty{color:#8e8e93;font-size:15px;line-height:1.8;padding:80px 18px}
+.bar{align-items:center;gap:10px;padding:14px 0 12px}
+#bNew,.bar .primary,.acts .ok{background:#1c1c1e!important;color:#fff!important;border:0;font-weight:600;border-radius:14px;min-height:54px}
+#bChk,#bAdd{background:#fff!important;color:#1c1c1e;border-radius:14px;min-height:54px;width:54px}
+.dev{color:#8e8e93;font-size:10px;letter-spacing:0;padding-bottom:12px}
+button{color:var(--tx);background:var(--card2);border:0;border-radius:12px}
+button:active{filter:brightness(.94)}
+button:focus-visible,input:focus-visible{outline:2px solid #007aff;outline-offset:2px}
+.menu{background:#fff;border:1px solid #e5e5ea;box-shadow:0 8px 30px #0002;color:#1c1c1e;border-radius:15px}
+.menu button{color:#1c1c1e;background:transparent}
+.menu button:active{background:#f2f2f7}
+.menu .cd{border-color:#d1d1d6;color:#1c1c1e}
+.menu .cd.sel{border:3px solid #1c1c1e}
+.menu .gall{border-color:#e5e5ea}
+.menu .gall.sel{background:#1c1c1e;color:white}
+.sheet{background:#0005}
+.pane{background:#f2f2f7;color:#1c1c1e;border-radius:23px 23px 0 0;border:0;padding:8px 20px calc(14px + env(safe-area-inset-bottom,0px));max-width:560px}
+.sheetHandle{background:#c7c7cc}
+.eh{margin-bottom:14px}.eh h2{font-weight:650;font-size:17px}
+.eh button,#edOk,.textBtn{color:#007aff;background:transparent}
+.seg{background:#e5e5ea;border:0;gap:2px;border-radius:10px;padding:3px}
+.seg button{color:#636366;background:transparent;border:0;font-size:13px}
+.seg button.sel,#fMode button.sel{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px #0001;font-weight:600}
+#edSheet input[type=text]{background:#fff;color:#1c1c1e;border:0;border-radius:10px}
+#edSheet input::placeholder{color:#8e8e93}
+#edSheet label{color:#636366}
+.colbtn{border:1px solid #d1d1d6}
+.wheels{background:#fff;border-radius:13px}
+.wh{background:transparent}.it{color:#8e8e93}.it.sel{color:#1c1c1e}.wbar{background:#7676801f}
+.optionsGroup{background:#fff;border-radius:13px}
+.optionRow{border-bottom:1px solid #e5e5ea;min-height:48px}
+.optionRow:last-child{border-bottom:0}
+.optionRow .seg{background:#e5e5ea}
+.optionRow label,.settingLine{color:#1c1c1e!important}
+.settingLine input{background:#c7c7cc}.settingLine input:checked{background:#34c759}
+#edSheet input[type=range],.graceRow input{accent-color:#1c1c1e}
+#edDel,.danger{color:#d70015}
+#toast{background:#242426;color:#fff;border:0;border-radius:13px}
+#s-score{background:#f2f2f7}
+#s-score header h1{font-size:23px;letter-spacing:-.03em;font-weight:700}
+.sc-mid{padding-bottom:14px}.sc-num{font-weight:400;letter-spacing:-.065em}
+.sc-keys button{background:#fff;color:#1c1c1e;border-radius:12px;box-shadow:0 1px 0 #0001}
+.sc-keys button.fn{background:#e5e5ea;color:#3a3a3c}
+.sc-keys button:active{background:#d1d1d6;color:#1c1c1e}
+.sc-aux button,#scLeft,#scBack{background:#fff;color:#1c1c1e}
+.calcKeys button{background:#fff;color:#1c1c1e}
+.calcKeys .fn{background:#e5e5ea;color:#1c1c1e}
+.calcKeys .op,.calcKeys .op.chosen{background:#1c1c1e;color:#fff}
+/* During a session, only time, status and controls remain prominent. */
+#s-pre,#s-run,#s-end{
+ --bg:#000;--card:#1c1c1e;--card2:#1c1c1e;--line:#303032;--tx:#f5f5f7;--sub:#a1a1a6;--acc:#f5f5f7;--blue:#f5f5f7;
+ color-scheme:dark;background:#000;color:#f5f5f7;
+}
+#s-pre .timerTitle,#s-run .timerTitle{font-size:21px;font-weight:550;letter-spacing:-.02em}
+#s-pre .ring,#s-run .ring,#s-end .ring{width:min(88vw,57dvh,460px)}
+#s-pre .ring circle,#s-run .ring circle,#s-end .ring circle{stroke-width:1.5}
+#s-pre .ring .t,#s-run .ring .t,#s-end .ring .t{stroke:#252527}
+#s-pre .big,#s-run .big{font-size:min(21vw,12dvh,112px);font-weight:300;letter-spacing:-.065em}
+#s-run .runLabel,#s-pre .lbl{font-size:13px;color:#a1a1a6;letter-spacing:0}
+#s-run #runInfo span{color:#e5e5ea;font-weight:400}
+#s-run #runInfo small{color:#8e8e93}
+#s-run #bClockMode,#s-run #bDim{color:#a1a1a6;background:transparent}
+#s-pre .ctl,#s-run .ctl{gap:12px;padding-bottom:24px}
+#s-pre .ctl button,#s-run .ctl button{border-radius:14px;min-height:56px;background:#1c1c1e;color:#f5f5f7;border:0}
+#s-run #bPause,#s-pre #preSkip,#s-run.paused #bPause{background:#f5f5f7;color:#1c1c1e;font-weight:600}
+#s-run .hold .fl,#s-pre .hold .fl{background:#f5f5f7}
+#s-end .up{font-size:min(8vw,40px);font-weight:550;letter-spacing:-.03em}
+#s-end .up2{color:#a1a1a6}
+#s-end #bScore{background:#1c1c1e;color:#f5f5f7;border:0;border-radius:14px}
+#s-end #bBack{background:#f5f5f7;color:#1c1c1e;border-radius:14px}
+#runClock svg>circle:first-child{fill:#000;stroke:#303032}
+@media(max-width:370px){.wrap{padding:0 14px}.listHeading{font-size:25px}.tm{font-size:23px}.pane{padding-left:14px;padding-right:14px}.card .main{gap:9px}}
+@media(max-height:650px){.homeHeader{padding:12px 0 15px}.bar{padding:8px 0}.listHeading{font-size:25px}.card,.card.k{min-height:65px}.card .main{min-height:65px}.pane{padding-top:5px;padding-bottom:8px}}
+@media(min-width:700px){#s-home .card:hover{background:#fafafa}.menu button:hover{background:#f2f2f7}}
+
 </style>
 </head>
 <body>
@@ -217,7 +329,7 @@ body.dimmed{background:#000}
   <div class="listHeader"><span class="listHeading">タイマー</span><div class="filters"><button id="bSort">新規作成順</button><button id="bGrp">色別</button></div></div>
   <div class="list" id="list"></div>
   <div class="bar"><button id="bChk" style="flex:none;padding:0 20px;font-size:20px" aria-label="音の確認"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button><button id="bAdd" style="flex:none;padding:0 20px;font-size:20px;display:none">＋</button><button class="primary" id="bNew">＋ 新規タイマー</button></div>
-  <div class="dev">Developed by unconditionalLOVE · v6.3</div>
+  <div class="dev">Developed by unconditionalLOVE · v6.4</div>
  </div>
 </section>
 
@@ -283,7 +395,7 @@ let timers=[],set={vol:.7,sound:'bell',alarm:true},editId=null,fColor=COLORS[0],
 const load=()=>{try{const t=JSON.parse(localStorage.getItem('secta.t'));if(Array.isArray(t))timers=t;const s=JSON.parse(localStorage.getItem('secta.s'));if(s)set=Object.assign(set,s)}catch(e){}};
 const save=()=>{try{localStorage.setItem('secta.t',JSON.stringify(timers));localStorage.setItem('secta.s',JSON.stringify(set));localStorage.setItem('secta.init','1')}catch(e){}};
 const fmt=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`};
-const show=id=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id))};
+const show=id=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelector('meta[name="theme-color"]').content=['s-pre','s-run','s-end'].includes(id)?'#000000':'#f2f2f7'};
 
 function render(){const l=$('list');l.innerHTML='';barSync();
  if(!timers.length){l.innerHTML='<div class="empty">タイマーがありません<br>下のボタンから作成してください</div>';return}
@@ -527,7 +639,7 @@ $('bGrp').onclick=e=>{const pick=v=>()=>{ui.col=v;uiSave();uiSync();render()};
 
 /* run */
 // Never request a screen wake lock: allow the device to sleep normally.
-function dim(on){const b=$('blackout');b.classList.toggle('on',on);document.body.classList.toggle('dimmed',on);document.querySelector('meta[name="theme-color"]').content=on?'#000000':'#101216';$('s-run').inert=on;if(on){stopClockSweep();b.focus({preventScroll:true})}else if(document.activeElement===b)b.blur();if(!on&&cur&&cur.phase==='run')paintRun(Date.now())}
+function dim(on){const b=$('blackout');b.classList.toggle('on',on);document.body.classList.toggle('dimmed',on);document.querySelector('meta[name="theme-color"]').content=on?'#000000':'#000000';$('s-run').inert=on;if(on){stopClockSweep();b.focus({preventScroll:true})}else if(document.activeElement===b)b.blur();if(!on&&cur&&cur.phase==='run')paintRun(Date.now())}
 $('bDim').onclick=()=>{if(cur&&cur.phase==='run')dim(true)};$('blackout').onclick=()=>{dim(false);tick()};
 let deadlineTimer=0,paintTimer=0,clockFrame=0;
 function stopClockSweep(){if(clockFrame)cancelAnimationFrame(clockFrame);clockFrame=0}
