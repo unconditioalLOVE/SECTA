@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0a0a0b">
 <title>SECTA</title>
-<meta name="secta-version" content="v6.5">
+<meta name="secta-version" content="v6.6">
 <link rel="apple-touch-icon" href="1353800E-0584-49E3-AA1C-7862E45F7ECF.png">
 <link rel="icon" href="1353800E-0584-49E3-AA1C-7862E45F7ECF.png">
 <style>
@@ -324,11 +324,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 
 <section class="screen on" id="s-home">
  <div class="wrap">
-  <header class="homeHeader"><h1>SECTA</h1><button id="bAdd" type="button" aria-label="新規タイマー">＋</button></header>
-  <div class="listHeader"><span class="listHeading">タイマー</span><div class="filters"><button id="bSort">新規作成順</button><button id="bGrp">色別</button></div></div>
+  <header class="homeHeader"><h1>SECTA</h1><button id="bAdd" type="button" aria-label="New timer">+</button></header>
+  <div class="listHeader"><span class="listHeading">Timers</span><div class="filters"><button id="bSort">Newest</button><button id="bGrp">Color</button></div></div>
   <div class="list" id="list"></div>
-  <div class="homeActions"><button class="primary" id="bNew" hidden>＋ 新規タイマー</button><div class="homeUtilities"><button id="bChk" style="flex:none;padding:0 20px;font-size:20px" aria-label="音の確認"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>音の確認</span></button><button id="bMute" aria-label="消音" class="iconBtn"></button><button id="bCalc" aria-label="電卓" class="iconBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 3h1m6 0h1"/></svg><span>電卓</span></button></div></div>
-  <div class="dev">Developed by unconditionalLOVE · v6.5</div>
+  <div class="homeActions"><button class="primary" id="bNew" hidden>+ New timer</button><div class="homeUtilities"><button id="bChk" style="flex:none;padding:0 20px;font-size:20px" aria-label="Test sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>Test sound</span></button><button id="bMute" aria-label="Mute" class="iconBtn"></button><button id="bCalc" aria-label="Calculator" class="iconBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 3h1m6 0h1"/></svg><span>Calculator</span></button></div></div>
+  <div class="dev">Developed by unconditionalLOVE · v6.6</div>
  </div>
 </section>
 
@@ -337,15 +337,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   <svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="45"/><circle class="p" id="preP" cx="50" cy="50" r="45"/></svg>
   <div class="c"><div class="lbl" id="preLbl">GET READY</div><div class="big" id="preN" style="font-weight:300">10</div><div class="up2" id="preName"></div><div class="info" id="preInfo"></div></div>
  </div></div>
- <div class="ctl"><button id="preCancel" aria-label="長押ししてキャンセル">キャンセル</button><span class="preHint">長押し</span><button id="preSkip" style="display:none">スキップ</button></div>
+ <div class="ctl"><button id="preCancel" aria-label="Hold to cancel">Cancel</button><span class="preHint">Hold</span><button id="preSkip" style="display:none">Skip</button></div>
 </section>
 
 <section class="screen" id="s-run">
- <div class="runHeader"><button id="bClockMode" aria-label="時計表示を切り替える" title="時計表示を切り替える"></button><div class="timerTitle" id="runTitle"></div><button id="bDim" aria-label="画面を暗くする" title="画面を暗くする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M8.5 20h7M9 11h6"/></svg></button></div><div class="mid"><div class="analog" id="runClock" hidden></div><div class="ring" id="runRing">
+ <div class="runHeader"><button id="bClockMode" aria-label="Switch clock display" title="Switch clock display"></button><div class="timerTitle" id="runTitle"></div><button id="bDim" aria-label="Dim screen" title="Dim screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M8.5 20h7M9 11h6"/></svg></button></div><div class="mid"><div class="analog" id="runClock" hidden></div><div class="ring" id="runRing">
   <svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="45"/><circle class="p" id="runP" cx="50" cy="50" r="45"/></svg>
-  <div class="c"><div class="pz" id="pz">中断中</div><div class="runLabel">残り時間</div><div class="big" id="runT">00:00</div><div class="info" id="runInfo"></div></div>
+  <div class="c"><div class="pz" id="pz">Paused</div><div class="runLabel">Time remaining</div><div class="big" id="runT">00:00</div><div class="info" id="runInfo"></div></div>
  </div></div>
- <div class="ctl"><button id="bStop" aria-label="長押しして停止">停止</button><button id="bPause">中断</button><span class="stopHint">長押し</span></div>
+ <div class="ctl"><button id="bStop" aria-label="Hold to stop">Stop</button><button id="bPause">Pause</button><span class="stopHint">Hold</span></div>
 </section>
 
 <section class="screen" id="s-end">
@@ -353,35 +353,35 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   <svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="45"/><circle class="p" cx="50" cy="50" r="45" style="stroke-dashoffset:0"/></svg>
   <div class="c"><div class="up">TIME IS UP</div><div class="up2" id="endName"></div></div>
  </div></div>
- <div class="endActions"><button id="bScore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></svg>自己採点へ</button><button id="bBack"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>停止してホームへ</button></div>
+ <div class="endActions"><button id="bScore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></svg>Self-grade</button><button id="bBack"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop &amp; return home</button></div>
 </section>
 
 <section class="screen" id="s-score" data-v="quick">
  <div class="wrap">
-  <header><h1 id="scTitle">自己採点</h1></header>
-  <div class="scoreModeLabel">満点から引く</div>
+  <header><h1 id="scTitle">Self-grading</h1></header>
+  <div class="scoreModeLabel">Deduct from full marks</div>
   <div class="sc-mid"><div class="sc-cap" id="scCap"></div><div class="sc-num" id="scNum"></div><div class="sc-note" id="scNote"></div><div class="sc-pct" id="scPct"></div></div>
   <div class="sc-aux" id="scAux"></div>
   <div class="sc-keys" id="scQuick"></div>
   <div class="sc-keys" id="scPad"></div>
   <div class="bar"><button id="scLeft"></button><button class="primary" id="scRight"></button></div>
-  <button id="scBack">戻る</button>
+  <button id="scBack">Back</button>
  </div>
 </section>
 
-<button id="blackout" aria-label="画面を再表示" tabindex="-1"></button>
+<button id="blackout" aria-label="Show screen" tabindex="-1"></button>
 <div class="sheet" id="edSheet"><div class="pane">
- <div class="sheetHandle" aria-hidden="true"></div><div class="eh"><button id="edCancel">閉じる</button><h2 id="edTitle">新規タイマー</h2><button id="edOk" class="ok">保存</button></div>
- <div class="seg" id="fMode"><button data-v="n">通常</button><button data-v="u">使い捨て</button><button data-v="k">共通テスト</button></div>
- <div class="row2"><div class="nm2"><label>名前</label><input type="text" id="fName" maxlength="24" placeholder="例：ストレッチ" name="secta_t" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" enterkeyhint="done"></div><div id="cbtn"><button id="fCol" class="colbtn" aria-label="カラー"></button></div></div>
- <div class="wl" style="margin-top:8px"><span>時間</span><span>分</span><span>秒</span></div>
+ <div class="sheetHandle" aria-hidden="true"></div><div class="eh"><button id="edCancel">Close</button><h2 id="edTitle">New timer</h2><button id="edOk" class="ok">Save</button></div>
+ <div class="seg" id="fMode"><button data-v="n">Standard</button><button data-v="u">One-off</button><button data-v="k">Common Test</button></div>
+ <div class="row2"><div class="nm2"><label>Name</label><input type="text" id="fName" maxlength="24" placeholder="e.g. Stretching" name="secta_t" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" enterkeyhint="done"></div><div id="cbtn"><button id="fCol" class="colbtn" aria-label="Color"></button></div></div>
+ <div class="wl" style="margin-top:8px"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
  <div class="wheels"><div class="wh" id="wH"></div><div class="wh" id="wM"></div><div class="wh" id="wS"></div><div class="wbar"></div></div>
- <span class="optionsCaption">オプション</span><div class="optionsGroup"><div id="gN"><div class="optionRow graceRow"><label for="fGr">猶予時間</label><input type="range" id="fGr" min="0" max="25" step="1" value="3"><output><span id="fGv">3</span> 秒</output></div>
- <div class="optionRow audioRow"><label>開始アラーム</label><div class="seg" id="fTrans"><button data-v="none">なし</button><button data-v="f7">温音</button><button data-v="f4">回答はじめ</button></div></div>
- <div class="optionRow audioRow"><label>終了アラーム</label><div class="seg" id="fAl"><button data-v="off">なし</button><button data-v="bell">ベル</button><button data-v="f5">回答やめ</button></div></div></div>
- <div id="gK"><div class="optionRow"><label>開始前の説明を省略</label><div class="seg" id="fSk"><button data-v="0">OFF</button><button data-v="1">ON</button></div></div></div>
- <div class="optionRow clockOption"><label>時計表示</label><div class="seg" id="fClock" role="group" aria-label="時計表示"><button type="button" data-v="0">デジタル</button><button type="button" data-v="1">アナログ</button></div></div></div>
-  <div class="acts" style="margin-top:8px"><button id="edDel" class="danger">削除</button></div>
+ <span class="optionsCaption">Options</span><div class="optionsGroup"><div id="gN"><div class="optionRow graceRow"><label for="fGr">Start delay</label><input type="range" id="fGr" min="0" max="25" step="1" value="3"><output><span id="fGv">3</span> sec</output></div>
+ <div class="optionRow audioRow"><label>Start sound</label><div class="seg" id="fTrans"><button data-v="none">None</button><button data-v="f7">Warm tone</button><button data-v="f4">Begin</button></div></div>
+ <div class="optionRow audioRow"><label>End sound</label><div class="seg" id="fAl"><button data-v="off">None</button><button data-v="bell">Bell</button><button data-v="f5">Stop</button></div></div></div>
+ <div id="gK"><div class="optionRow"><label>Skip instructions</label><div class="seg" id="fSk"><button data-v="0">OFF</button><button data-v="1">ON</button></div></div></div>
+ <div class="optionRow clockOption"><label>Clock display</label><div class="seg" id="fClock" role="group" aria-label="Clock display"><button type="button" data-v="0">Digital</button><button type="button" data-v="1">Analog</button></div></div></div>
+  <div class="acts" style="margin-top:8px"><button id="edDel" class="danger">Delete</button></div>
 </div></div>
 <div id="toast"></div>
 <div id="mback"></div><div class="menu" id="menu"></div>
@@ -397,14 +397,14 @@ const fmt=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60)
 const show=id=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelector('meta[name="theme-color"]').content='#0a0a0b'};
 
 function render(){const l=$('list');l.innerHTML='';barSync();
- if(!timers.length){l.innerHTML='<div class="empty">タイマーがありません<br>下のボタンから作成してください</div>';return}
- const od=order();if(!od.length){l.innerHTML='<div class="empty">該当するタイマーがありません</div>';return}
+ if(!timers.length){l.innerHTML='<div class="empty">No timers yet<br>Tap + to create a timer</div>';return}
+ const od=order();if(!od.length){l.innerHTML='<div class="empty">No matching timers</div>';return}
  od.forEach(t=>{if(t.hdr){const h=document.createElement('div');h.className='gh';h.innerHTML='<span class="dot2"></span>'+t.hdr;h.firstChild.style.background=t.col;l.appendChild(h);return}const d=document.createElement('div');d.className='card'+(t.mode==='k'?' k':'');
-  d.innerHTML=`<button class="main"><span class="dot" style="background:${t.color}"></span><span class="cardText"><span class="nm"></span><span class="tm">${fmt(t.sec)}</span><span class="gr">${t.mode==='k'?'共通テスト':''}</span></span><span class="playGlyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></button><button class="edit" aria-label="編集"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>`;
-  d.querySelector('.nm').textContent=t.name||'タイマー';
+  d.innerHTML=`<button class="main"><span class="dot" style="background:${t.color}"></span><span class="cardText"><span class="nm"></span><span class="tm">${fmt(t.sec)}</span><span class="gr">${t.mode==='k'?'Common Test':''}</span></span><span class="playGlyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></button><button class="edit" aria-label="Edit"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>`;
+  d.querySelector('.nm').textContent=t.name||'Timer';
   d.querySelector('.main').onclick=()=>start(t);
   d.querySelector('.edit').onclick=()=>openEd(t.id);
-  const w=document.createElement('div');w.className='wrap2';const dl=document.createElement('button');dl.className='del';dl.textContent='削除';
+  const w=document.createElement('div');w.className='wrap2';const dl=document.createElement('button');dl.className='del';dl.textContent='Delete';
   dl.onclick=()=>{timers=timers.filter(x=>x.id!==t.id);save();render()};w.dataset.id=t.id;w.appendChild(dl);w.appendChild(d);swipe(d);if(ui.sort==='custom')lpDrag(d,w,t.id);l.appendChild(w)})}
 function swipe(card){let sx=0,sy=0,base=0,x=0,drag=false,moved=false,id=null;
  const mv=v=>{x=Math.max(-96,Math.min(0,v));card.style.transform='translateX('+x+'px)'};
@@ -417,20 +417,20 @@ function swipe(card){let sx=0,sy=0,base=0,x=0,drag=false,moved=false,id=null;
 /* editor */
 function swatches(){const s=$('fSw');s.innerHTML='';COLORS.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.className=c===fColor?'sel':'';b.setAttribute('aria-label',c);b.onclick=()=>{fColor=c;swatches()};s.appendChild(b)});
  const i=document.createElement('input');i.type='color';i.value=/^#[0-9a-f]{6}$/i.test(fColor)?fColor:'#ffffff';i.style.cssText='width:48px;height:48px;border:0;background:none;padding:0';i.oninput=()=>{fColor=i.value;document.querySelectorAll('#fSw button').forEach(b=>b.classList.remove('sel'))};s.appendChild(i)}
-function syncOptionRows(){document.querySelectorAll('.optionRow').forEach(row=>{const btn=row.querySelector('.optionToggle');if(!btn)return;const val=row.classList.contains('graceRow')?$('fGr').value+'秒':row.querySelector('.seg button.sel')?.textContent||'—';btn.textContent=val;btn.setAttribute('aria-label',(row.querySelector('label')?.textContent||'設定')+'：'+val)})}
+function syncOptionRows(){document.querySelectorAll('.optionRow').forEach(row=>{const btn=row.querySelector('.optionToggle');if(!btn)return;const val=row.classList.contains('graceRow')?$('fGr').value+' sec':row.querySelector('.seg button.sel')?.textContent||'—';btn.textContent=val;btn.setAttribute('aria-label',(row.querySelector('label')?.textContent||'Options')+': '+val)})}
 function resetOptionRows(){document.querySelectorAll('.optionRow').forEach(row=>{row.classList.remove('expanded');row.querySelector('.optionToggle')?.setAttribute('aria-expanded','false')})}
 function setupOptionRows(){document.querySelectorAll('.optionRow').forEach(row=>{const btn=document.createElement('button');btn.type='button';btn.className='optionToggle';btn.setAttribute('aria-expanded','false');row.appendChild(btn);btn.onclick=()=>{const open=!row.classList.contains('expanded');resetOptionRows();if(open){row.classList.add('expanded');btn.setAttribute('aria-expanded','true')}}});syncOptionRows()}
 function openEd(id){editId=id;delArm=false;const t=timers.find(x=>x.id===id);
- $('edTitle').textContent=t?'タイマーを編集':'新規タイマー';
+ $('edTitle').textContent=t?'Edit timer':'New timer';
  $('fName').value=t?t.name:'';setHMS(t?t.sec:0);
  $('fGr').value=t?t.grace:3;$('fGv').textContent=$('fGr').value;fColor=t?t.color:'#83a7c6';fS=t&&t.skip?'1':'0';fM=t&&t.mode||'n';fT=t?(t.trans||'none'):'f7';fF=t&&t.f6===false?'0':'1';fA=t?(t.alarm||(set.alarm?set.sound:'off')):'off';fClock=!!(t&&t.clock);edSync();resetOptionRows();
- $('edDel').parentNode.style.display=t?'':'none';$('edDel').textContent='削除';colSync();$('edSheet').classList.add('on');setHMS(t?t.sec:0)}
+ $('edDel').parentNode.style.display=t?'':'none';$('edDel').textContent='Delete';colSync();$('edSheet').classList.add('on');setHMS(t?t.sec:0)}
 let topT=null;
 function barSync(){const b=$('bNew'),a=$('bAdd');topT=ui.sort==='custom'?(order().find(x=>!x.hdr)||null):null;
- b.hidden=!!timers.length&&!topT;b.textContent=topT?'開始':'＋ 新規タイマー';a.hidden=false}
+ b.hidden=!!timers.length&&!topT;b.textContent=topT?'Start':'+ New timer';a.hidden=false}
 $('bAdd').onclick=()=>openEd(null);
 $('bNew').onclick=()=>{if(topT)start(topT);else openEd(null)};
-function edSync(){['fTrans','fAl'].forEach(i=>$(i).style.opacity=ui.mute?.45:1);if(fT==='f4')fA='f5';[['fMode',fM],['fTrans',fT],['fF6',fF],['fAl',fA],['fSk',fS]].forEach(([id,v])=>document.querySelectorAll('#'+id+' button').forEach(b=>{b.classList.toggle('sel',b.dataset.v===v);if(b.dataset.v==='f7')b.disabled=!V[7];if(id==='fAl')b.disabled=fT==='f4'&&b.dataset.v!=='f5';}));document.querySelectorAll('#fClock button').forEach(b=>{const on=(b.dataset.v==='1')===fClock;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on))});$('gN').style.display=fM==='k'?'none':'';$('gK').style.display=fM==='k'?'':'none';$('cbtn').style.display=fM==='u'?'none':'';document.querySelector('.row2').style.display=fM==='u'?'none':'';$('edOk').textContent=fM==='u'?'開始':'保存';syncOptionRows()}
+function edSync(){['fTrans','fAl'].forEach(i=>$(i).style.opacity=ui.mute?.45:1);if(fT==='f4')fA='f5';[['fMode',fM],['fTrans',fT],['fF6',fF],['fAl',fA],['fSk',fS]].forEach(([id,v])=>document.querySelectorAll('#'+id+' button').forEach(b=>{b.classList.toggle('sel',b.dataset.v===v);if(b.dataset.v==='f7')b.disabled=!V[7];if(id==='fAl')b.disabled=fT==='f4'&&b.dataset.v!=='f5';}));document.querySelectorAll('#fClock button').forEach(b=>{const on=(b.dataset.v==='1')===fClock;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on))});$('gN').style.display=fM==='k'?'none':'';$('gK').style.display=fM==='k'?'':'none';$('cbtn').style.display=fM==='u'?'none':'';document.querySelector('.row2').style.display=fM==='u'?'none':'';$('edOk').textContent=fM==='u'?'Start':'Save';syncOptionRows()}
 [['fMode',v=>fM=v],['fTrans',v=>fT=v],['fAl',v=>fA=v],['fSk',v=>fS=v]].forEach(([id,fn])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=b.dataset.v;
  if(ui.mute&&(id==='fTrans'||id==='fAl')){toast(MUTE_MSG);return}
  fn(v);edSync();prev(id,v)}));
@@ -446,13 +446,13 @@ wheel('wH',24);wheel('wM',60);wheel('wS',60);
 $('edCancel').onclick=()=>$('edSheet').classList.remove('on');
 function colSync(){$('fCol').style.background=fColor}
 $('fCol').onclick=e=>openGrid(e.currentTarget,COLORS.map(c=>({dot:c,on:low(fColor)===c,fn:()=>{fColor=c;colSync()}})));
-$('edOk').onclick=()=>{const sec=getSec();if(sec<1){toast('値を入力してください');return}
- const o={name:$('fName').value.trim()||(fM==='u'?'使い捨て':'タイマー'),sec,color:fColor,grace:+$('fGr').value,mode:fM==='u'?'n':fM,trans:fT,alarm:fA,skip:fS==='1',clock:fClock};
+$('edOk').onclick=()=>{const sec=getSec();if(sec<1){toast('Enter a value');return}
+ const o={name:$('fName').value.trim()||(fM==='u'?'One-off':'Timer'),sec,color:fColor,grace:+$('fGr').value,mode:fM==='u'?'n':fM,trans:fT,alarm:fA,skip:fS==='1',clock:fClock};
  $('edSheet').classList.remove('on');
  if(fM==='u'){start(Object.assign({id:'tmp'},o,{color:'#83a7c6'}));return}
  if(editId){Object.assign(timers.find(x=>x.id===editId),o)}else timers.push(Object.assign({id:'t'+Date.now(),createdAt:Date.now()},o));
  save();render()};
-$('edDel').onclick=()=>{if(!delArm){delArm=true;$('edDel').textContent='もう一度押して削除';return}
+$('edDel').onclick=()=>{if(!delArm){delArm=true;$('edDel').textContent='Tap again to delete';return}
  timers=timers.filter(x=>x.id!==editId);save();render();$('edSheet').classList.remove('on')};
 $('edSheet').onclick=e=>{if(e.target.id==='edSheet')$('edSheet').classList.remove('on')};
 
@@ -577,7 +577,7 @@ function bgArm(session,deadline,cue=null){
     plan.failed=true;
     if(cue&&!plan.started&&cur===session&&session.phase==='pre'){session.hasCue=false;session.end-=session.introMs||0;session.introMs=0;persist();scheduleDeadline()}
     bgRelease();
-    toast('ロック中の再生を開始できません。画面を開いたままご利用ください。');
+    toast('Audio could not start while the screen was locked. Keep the app open.');
    };
    a.onerror=failed;
    a.onloadedmetadata=()=>{if(bg!==plan)return;const target=plan.offset-(deadline-Date.now())/1000;if(target>0&&target<plan.offset&&Math.abs(a.currentTime-target)>.25)try{a.currentTime=target}catch(_){}};
@@ -615,16 +615,16 @@ function alarmOff(){bgRelease();stopAudio()}
 
 
 /* sort */
-const CN=['白','赤','オレンジ','黄','緑','水色','青','紫','ピンク','ブルーグレー'],SL={new:'新しい順',old:'古い順',used:'使用した順',custom:'カスタム順'},SO=['new','old','used','custom'];
+const CN=['White','Red','Orange','Yellow','Green','Light blue','Blue','Purple','Pink','Blue gray'],SL={new:'Newest',old:'Oldest',used:'Last used',custom:'Custom'},SO=['new','old','used','custom'];
 const ca=t=>t.createdAt||+String(t.id).slice(1)||0,low=c=>String(c).toLowerCase(),isOther=t=>!COLORS.includes(low(t.color));
 function srt(a){const m=ui.sort;return a.map((t,i)=>[t,i]).sort((x,y)=>{const p=x[0],q=y[0];const ix=x=>ui.custom.indexOf(x.id),ip=ix(p),iq=ix(q);let d=m==='custom'?(ip<0&&iq<0?ca(q)-ca(p):ip<0?-1:iq<0?1:ip-iq):m==='old'?ca(p)-ca(q):m==='used'?(q.used||0)-(p.used||0)||ca(q)-ca(p):ca(q)-ca(p);return d||(m==='old'?x[1]-y[1]:y[1]-x[1])}).map(x=>x[0])}
 function order(){return srt(timers).filter(t=>ui.col==='all'||(ui.col==='other'?isOther(t):low(t.color)===ui.col))}
 function uiSave(){try{localStorage.setItem('secta.o',JSON.stringify(ui))}catch(e){}}
-function uiSync(){$('bMute').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(ui.mute?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>')+'</svg><span>消音</span>';$('bMute').classList.toggle('on',!!ui.mute);$('bSort').textContent=(SL[ui.sort]||SL.new)+' ⌄';const g=$('bGrp'),f=ui.col!=='all';g.classList.toggle('on2',f);
- const i=COLORS.indexOf(ui.col);g.innerHTML=!f?'色 ⌄':'<span class="dot2" style="display:inline-block;margin-right:6px;background:'+(i>=0?COLORS[i]:'#777')+'"></span>'+' ⌄'}
+function uiSync(){$('bMute').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+(ui.mute?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>')+'</svg><span>Mute</span>';$('bMute').classList.toggle('on',!!ui.mute);$('bSort').textContent=(SL[ui.sort]||SL.new)+' ⌄';const g=$('bGrp'),f=ui.col!=='all';g.classList.toggle('on2',f);
+ const i=COLORS.indexOf(ui.col);g.innerHTML=!f?'Color ⌄':'<span class="dot2" style="display:inline-block;margin-right:6px;background:'+(i>=0?COLORS[i]:'#777')+'"></span>'+' ⌄'}
 function openGrid(btn,items,head){const m=$('menu');m.innerHTML='';m.classList.add('grid');
  if(head){const b=document.createElement('button');b.className='gall'+(head.on?' sel':'');b.textContent=head.label;b.onclick=()=>{closeMenu();head.fn()};m.appendChild(b)}
- items.forEach(it=>{const b=document.createElement('button');b.className='cd'+(it.on?' sel':'');b.style.background=it.dot;b.setAttribute('aria-label','色');if(it.txt)b.textContent=it.txt;b.onclick=()=>{closeMenu();it.fn()};m.appendChild(b)});
+ items.forEach(it=>{const b=document.createElement('button');b.className='cd'+(it.on?' sel':'');b.style.background=it.dot;b.setAttribute('aria-label','Color');if(it.txt)b.textContent=it.txt;b.onclick=()=>{closeMenu();it.fn()};m.appendChild(b)});
  m.style.display='grid';$('mback').style.display='block';const r=btn.getBoundingClientRect(),w=m.offsetWidth;m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'}
 function openMenu(btn,items){const m=$('menu');m.innerHTML='';m.classList.remove('grid');
  items.forEach(it=>{const b=document.createElement('button');b.innerHTML=(it.dot?'<span class="dot2" style="background:'+it.dot+'"></span>':'')+'<span>'+it.label+'</span><span class="ck">'+(it.on?'✓':'')+'</span>';b.onclick=()=>{closeMenu();it.fn()};m.appendChild(b)});
@@ -636,7 +636,7 @@ $('bSort').onclick=e=>openMenu(e.currentTarget,SO.map(k=>({label:SL[k],on:ui.sor
 $('bGrp').onclick=e=>{const pick=v=>()=>{ui.col=v;uiSave();uiSync();render()};
  const it=[];COLORS.forEach(c=>{if(ui.col===c||timers.some(t=>low(t.color)===c))it.push({dot:c,on:ui.col===c,fn:pick(c)})});
  if(ui.col==='other'||timers.some(isOther))it.push({dot:'#777',txt:'…',on:ui.col==='other',fn:pick('other')});
- openGrid(e.currentTarget,it,{label:'すべて',on:ui.col==='all',fn:pick('all')})};
+ openGrid(e.currentTarget,it,{label:'All',on:ui.col==='all',fn:pick('all')})};
 
 /* run */
 // Never request a screen wake lock: allow the device to sleep normally.
@@ -678,11 +678,11 @@ function start(t){dim(false);bgRelease();stopAudio();t.used=Date.now();save();st
  }else bgArm(cur,cur.end+cur.total);
  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
  ring('preRing',t.color);ring('runRing',t.color);ring('endRing',t.color);
- $('preName').textContent=t.name;$('preTitle').textContent=t.name;$('runTitle').textContent=t.name;clockView('pre',null);clockView('run',null);$('preInfo').innerHTML='';$('bPause').textContent='中断';$('s-run').classList.remove('paused');show('s-pre');syncClockButton();startPaint();
- if(k){$('preLbl').textContent='開始をお待ちください';$('preN').textContent='';$('preP').style.strokeDashoffset=C;
+ $('preName').textContent=t.name;$('preTitle').textContent=t.name;$('runTitle').textContent=t.name;clockView('pre',null);clockView('run',null);$('preInfo').innerHTML='';$('bPause').textContent='Pause';$('s-run').classList.remove('paused');show('s-pre');syncClockButton();startPaint();
+ if(k){$('preLbl').textContent='Please wait to begin';$('preN').textContent='';$('preP').style.strokeDashoffset=C;
   const full=[{k:1,gap:1000},{k:2,gap:3000},{k:3,gap:(5+Math.floor(Math.random()*6))*1000},{k:4,gap:0}].map(x=>Object.assign(x,{on:()=>{$('preSkip').style.display=x.k<=2?'':'none';$('preN').textContent='';$('preP').style.strokeDashoffset=C}}));
   const session=cur;loadAll().then(()=>{if(cur!==session||cur.phase!=='seq')return;seq(t.skip?full.slice(2):full,()=>{if(cur===session&&cur.phase==='seq')startRun(Date.now())})})}
- else{$('preSkip').style.display='none';$('preLbl').textContent='開始まで';loop()}}
+ else{$('preSkip').style.display='none';$('preLbl').textContent='Starting in';loop()}}
 function startRun(pe){if(!cur||!['pre','seq'].includes(cur.phase))return;clockView('pre',null);$('preSkip').style.display='none';cur.phase='run';cur.hold=0;cur.total=cur.t.sec*1000;cur.end=pe+cur.total;cur.startAt=pe;persist();showInfo();syncClockButton();$('runP').style.strokeDashoffset=C;show('s-run');bgArm(cur,cur.end);runTick(Date.now());scheduleDeadline();startPaint()}
 function loop(){tick();scheduleDeadline();startPaint()}
 function tick(){if(!cur)return;const now=Date.now();
@@ -701,11 +701,11 @@ function finish(){if(!cur)return;stopTicking();cur.phase='end';dim(false);scClea
 function home(){stopTicking();alarmOff();cur=null;dim(false);scClear();try{localStorage.removeItem('secta.r')}catch(e){}show('s-home');render()}
 hold($('preCancel'),1000,home);
 hold($('bStop'),1000,home);
-const hm=ts=>new Date(ts).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',hour12:false});
+const hm=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
 function clockView(k,ts){const e=$(k+'Clock'),r=$(k+'Ring');if(ts===null){e.hidden=true;r.hidden=false;if(k==='run'){e.innerHTML='';CKR=null}}}
 let CKR=null;
-const hms=ts=>new Date(ts).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-function syncClockButton(){const b=$('bClockMode'),analog=!!(cur&&cur.t.clock);b.setAttribute('aria-label',analog?'デジタル表示に切り替える':'アナログ表示に切り替える');b.title=b.getAttribute('aria-label');b.innerHTML=analog?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 9h3v6H6zM15 9h3v6h-3zM12 10.5h.01M12 13.5h.01"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>'}
+const hms=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function syncClockButton(){const b=$('bClockMode'),analog=!!(cur&&cur.t.clock);b.setAttribute('aria-label',analog?'Switch to digital display':'Switch to analog display');b.title=b.getAttribute('aria-label');b.innerHTML=analog?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 9h3v6H6zM15 9h3v6h-3zM12 10.5h.01M12 13.5h.01"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>'}
 $('bClockMode').onclick=()=>{if(!cur||cur.phase!=='run')return;cur.t.clock=!cur.t.clock;const saved=timers.find(t=>t.id===cur.t.id);if(saved)saved.clock=cur.t.clock;save();persist();syncClockButton();paintRun(Date.now());ringSweep()};
 function liveClock(now){
  if(!cur||cur.phase!=='run'||!cur.t.clock)return;
@@ -713,7 +713,7 @@ function liveClock(now){
  if(!CKR){
   const ticks=Array.from({length:60},(_,i)=>`<line x1="100" y1="12" x2="100" y2="${i%5?16:22}" stroke="${i%5?'#59616b':'#b4bcc6'}" stroke-width="${i%5?.8:1.6}" transform="rotate(${i*6} 100 100)"/>`).join('');
   const nums=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<text x="${(100+66*Math.sin(a)).toFixed(2)}" y="${(100-66*Math.cos(a)).toFixed(2)}" dominant-baseline="central" text-anchor="middle">${i||12}</text>`}).join('');
-  e.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="現在時刻と終了予定の短針を示すアナログ時計"><circle cx="100" cy="100" r="99" fill="#14181d" stroke="#2c333b" stroke-width="1.5"/>${ticks}<g font-size="15" fill="#c9cfd6" font-weight="400">${nums}</g><line class="ckGhost" id="ckGH" x1="100" y1="108" x2="100" y2="56" stroke="#e6a3a6" stroke-width="4.5" stroke-linecap="round" opacity=".76"/><g stroke="#f2f4f6" stroke-linecap="round"><line id="ckH" x1="100" y1="108" x2="100" y2="56" stroke-width="4.5"/><line id="ckM" x1="100" y1="110" x2="100" y2="26" stroke-width="3"/></g><line id="ckS" x1="100" y1="114" x2="100" y2="23" stroke="#a1acb8" stroke-width="1" stroke-linecap="round"/><circle cx="100" cy="100" r="3.5" fill="#f2f4f6"/></svg><div class="ckInfo"><span><small><i style="background:#f2f4f6"></i>現在時刻</small><b id="ckNow"></b></span><span><small><i style="background:#e6a3a6"></i>終了予定</small><b class="endTime" id="ckEnd"></b></span></div><div style="text-align:center"><span class="ckPz">中断中</span></div>`;
+  e.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Analog clock showing the current time and the expected end time"><circle cx="100" cy="100" r="99" fill="#14181d" stroke="#2c333b" stroke-width="1.5"/>${ticks}<g font-size="15" fill="#c9cfd6" font-weight="400">${nums}</g><line class="ckGhost" id="ckGH" x1="100" y1="108" x2="100" y2="56" stroke="#e6a3a6" stroke-width="4.5" stroke-linecap="round" opacity=".76"/><g stroke="#f2f4f6" stroke-linecap="round"><line id="ckH" x1="100" y1="108" x2="100" y2="56" stroke-width="4.5"/><line id="ckM" x1="100" y1="110" x2="100" y2="26" stroke-width="3"/></g><line id="ckS" x1="100" y1="114" x2="100" y2="23" stroke="#a1acb8" stroke-width="1" stroke-linecap="round"/><circle cx="100" cy="100" r="3.5" fill="#f2f4f6"/></svg><div class="ckInfo"><span><small><i style="background:#f2f4f6"></i>Current time</small><b id="ckNow"></b></span><span><small><i style="background:#e6a3a6"></i>Ends</small><b class="endTime" id="ckEnd"></b></span></div><div style="text-align:center"><span class="ckPz">Paused</span></div>`;
   CKR={};['GH','H','M','S','Now','End'].forEach(k=>CKR[k]=$('ck'+k));
  }
  e.hidden=false;r.hidden=true;
@@ -721,13 +721,13 @@ function liveClock(now){
  const ang=ts=>{const d=new Date(ts),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;return{h:h*30,m:m*6,s:s*6}};
  const n=ang(now),en=ang(endTs),rot=(el,a)=>el.setAttribute('transform','rotate('+a.toFixed(2)+' 100 100)');
  rot(CKR.H,n.h);rot(CKR.M,n.m);if(!clockFrame)rot(CKR.S,n.s);startClockSweep();rot(CKR.GH,en.h);CKR.GH.style.visibility=cur.paused?'hidden':'visible';
- CKR.Now.textContent=hms(now);CKR.End.textContent=cur.paused?'中断中':hm(endTs)
+ CKR.Now.textContent=hms(now);CKR.End.textContent=cur.paused?'Paused':hm(endTs)
 }
-function showPre(){const st=cur.end+(!cur.hasCue&&cur.t.trans==='f4'&&B[4]?B[4].duration*1000:0);clockView('pre',null);const h='開始 '+hm(st)+'<br>終了予定 '+hm(st+cur.t.sec*1000),e=$('preInfo');if(e.innerHTML!==h)e.innerHTML=h}
-function showInfo(){if(!cur||!cur.startAt)return;$('runInfo').innerHTML='<span><small>開始</small>'+hm(cur.startAt)+'</span><span><small>終了予定</small>'+(cur.paused?'中断中':hm(cur.end))+'</span>'}
+function showPre(){const st=cur.end+(!cur.hasCue&&cur.t.trans==='f4'&&B[4]?B[4].duration*1000:0);clockView('pre',null);const h='Start '+hm(st)+'<br>Ends '+hm(st+cur.t.sec*1000),e=$('preInfo');if(e.innerHTML!==h)e.innerHTML=h}
+function showInfo(){if(!cur||!cur.startAt)return;$('runInfo').innerHTML='<span><small>Start</small>'+hm(cur.startAt)+'</span><span><small>Ends</small>'+(cur.paused?'Paused':hm(cur.end))+'</span>'}
 $('bPause').onclick=()=>{if(!cur||cur.phase!=='run')return;
- if(!cur.paused){if(cur.end<=Date.now()){finish();return}cur.paused=true;cur.rem=cur.end-Date.now();bgRelease();$('bPause').textContent='再開';playBuf(8)}
- else{cur.paused=false;cur.end=Date.now()+cur.rem;bgArm(cur,cur.end);$('bPause').textContent='中断';playBuf(9)}persist();showInfo();$('s-run').classList.toggle('paused',cur.paused);paintRun(Date.now());scheduleDeadline();ringSweep()};
+ if(!cur.paused){if(cur.end<=Date.now()){finish();return}cur.paused=true;cur.rem=cur.end-Date.now();bgRelease();$('bPause').textContent='Resume';playBuf(8)}
+ else{cur.paused=false;cur.end=Date.now()+cur.rem;bgArm(cur,cur.end);$('bPause').textContent='Pause';playBuf(9)}persist();showInfo();$('s-run').classList.toggle('paused',cur.paused);paintRun(Date.now());scheduleDeadline();ringSweep()};
 $('bBack').onclick=home;
 function onReturn(){if(document.hidden)return;if(cur&&cur.phase!=='end'){tick();bgCatchUp();scheduleDeadline();startPaint()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopPaint();if(cur&&['pre','run','end'].includes(cur.phase))persist()}else onReturn()});window.addEventListener('pageshow',onReturn);window.addEventListener('focus',onReturn);window.addEventListener('pagehide',()=>{if(cur&&['pre','run','end'].includes(cur.phase))persist()});
@@ -739,13 +739,13 @@ function restore(){let r;try{r=JSON.parse(localStorage.getItem('secta.r'))}catch
  if(cur.phase==='pre'&&Date.now()>=cur.end){cur.phase='run';cur.startAt=cur.end;cur.end+=cur.total}
  if(cur.phase==='end'){$('endName').textContent=t.name;show('s-end');return}
  if(cur.phase==='pre'){show('s-pre')}
- else if(cur.paused){$('s-run').classList.add('paused');$('bPause').textContent='再開';$('runT').textContent=fmt(Math.ceil(cur.rem/1000));$('runP').style.strokeDashoffset=C*(cur.rem/cur.total);show('s-run')}
+ else if(cur.paused){$('s-run').classList.add('paused');$('bPause').textContent='Resume';$('runT').textContent=fmt(Math.ceil(cur.rem/1000));$('runP').style.strokeDashoffset=C*(cur.rem/cur.total);show('s-run')}
  else if(cur.end<=Date.now()){finish();return}
  else{$('runP').style.strokeDashoffset=C;show('s-run')}
  persist();showInfo();syncClockButton();loop()}
 
-const MUTE_MSG='現在消音モードです。';let toastT=0;function toast(m){const e=$('toast');e.textContent=m;e.style.transition='none';e.style.opacity='1';clearTimeout(toastT);toastT=setTimeout(()=>{e.style.transition='opacity .6s';e.style.opacity='0'},2000)}
-$('bChk').onclick=()=>{if(ui.mute){toast(MUTE_MSG);return}toast('音が鳴らない場合、アプリをリフレッシュしてください。');unlock();loadAll().then(()=>{stopAudio();playBuf(7)})};
+const MUTE_MSG='Sound is muted.';let toastT=0;function toast(m){const e=$('toast');e.textContent=m;e.style.transition='none';e.style.opacity='1';clearTimeout(toastT);toastT=setTimeout(()=>{e.style.transition='opacity .6s';e.style.opacity='0'},2000)}
+$('bChk').onclick=()=>{if(ui.mute){toast(MUTE_MSG);return}toast('If you cannot hear the sound, refresh the app.');unlock();loadAll().then(()=>{stopAudio();playBuf(7)})};
 function prev(id,v){if(id!=='fTrans'&&id!=='fAl')return;stopAudio();if(!audible()||v==='none'||v==='off')return;const request=tok;unlock();loadAll().then(()=>{if(request!==tok)return;if(id==='fTrans'){if(v==='f7')playBuf(7);else if(v==='f4')playBuf(4)}else{if(v==='bell')once();else if(v==='f5')playBuf(5);}})}
 function dragH(h,w,id){let sy=0,act=false;
  h.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();act=true;sy=e.clientY;try{h.setPointerCapture(e.pointerId)}catch(_){}w.style.zIndex=5;w.style.opacity='.85'});
@@ -785,7 +785,7 @@ function hold(btn,ms,fn){const lb=btn.textContent;btn.innerHTML='<span class="t"
  btn.addEventListener('contextmenu',e=>e.preventDefault())}
 document.addEventListener('contextmenu',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
 document.addEventListener('selectstart',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
-/* self scoring：減点専用。採点中は合計を表示せず、満点のみ保存。 */
+/* Self-grading: record deductions; hide total while grading and save full marks only. */
 let scLog=[],scView='quick',scBuf='',scArm=false,scOrigin='s-end';
 const scFull=()=>ui.scFull>0?ui.scFull:100;
 const scRound=n=>Math.round(n*100)/100,scSum=()=>scRound(scLog.reduce((a,b)=>a+b,0));
@@ -796,36 +796,36 @@ function scSync(){const a=scLog,v=scView,res=v==='result',pad=v==='other'||v==='
  $('s-score').dataset.v=v;
  const raw=scRound(scFull()-scSum()),score=Math.max(0,raw);
  let cap,num,note='';
- if(res){cap='得点';num=score;note='/ '+scFull()+'点'}
- else if(pad){cap=v==='full'?'満点':'引く点数';num=scBuf||(v==='full'?scFull():0)}
- else{cap='採点中';num=a.length?sg+a[a.length-1]:'—';note=a.length?a.length+'件入力':'点数をタップ'}
+ if(res){cap='Score';num=score;note='/ '+scFull()+' pts'}
+ else if(pad){cap=v==='full'?'Full marks':'Points to deduct';num=scBuf||(v==='full'?scFull():0)}
+ else{cap='Grading';num=a.length?sg+a[a.length-1]:'—';note=a.length?a.length+' '+(a.length===1?'entry':'entries'):'Tap a deduction'}
  $('scCap').textContent=cap;$('scNum').textContent=num;$('scNote').textContent=note;
  $('scPct').textContent=res?Math.round(score/scFull()*1000)/10+'%':'';
  const x=$('scAux');x.innerHTML='';
  if(v==='full')[50,100,150,200].forEach(n=>scBtn(x,n,()=>{ui.scFull=n;uiSave();scGo('quick')}));
- else if(v==='quick')scBtn(x,'満点 '+scFull()+'点（変更）',()=>scGo('full'));
- else if(res){const d=document.createElement('div');d.className='sc-log';d.textContent=(raw<0?'引いた点数が満点を超えています　':'')+a.map(n=>sg+n).join('  ');x.appendChild(d)}
+ else if(v==='quick')scBtn(x,'Full marks '+scFull()+' pts (change)',()=>scGo('full'));
+ else if(res){const d=document.createElement('div');d.className='sc-log';d.textContent=(raw<0?'Deductions exceed full marks. ':'')+a.map(n=>sg+n).join('  ');x.appendChild(d)}
  $('scQuick').style.display=v==='quick'?'':'none';$('scPad').style.display=pad?'':'none';$('scUndo').disabled=!a.length;
- const l=$('scLeft');l.style.display=v==='quick'?'none':'';l.textContent=res?(scArm?'もう一度押して消去':'リセット'):'やめる';
- $('scRight').textContent=res?'採点に戻る':pad?'決定':'結果を見る'}
+ const l=$('scLeft');l.style.display=v==='quick'?'none':'';l.textContent=res?(scArm?'Tap again to clear':'Reset'):'Cancel';
+ $('scRight').textContent=res?'Back to grading':pad?'Done':'View results'}
 function scPush(n){scLog.push(n);scSync();const e=$('scNum');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}}
 [7,8,9,4,5,6,1,2,3,10].forEach(n=>scBtn($('scQuick'),n,()=>scPush(n),n===10?'ten':''));
-scBtn($('scQuick'),'その他',()=>scGo('other'),'fn other');
-scBtn($('scQuick'),'1つ戻す',()=>{scLog.pop();scSync()},'fn undo').id='scUndo';
+scBtn($('scQuick'),'Other',()=>scGo('other'),'fn other');
+scBtn($('scQuick'),'Undo',()=>{scLog.pop();scSync()},'fn undo').id='scUndo';
 ['7','8','9','4','5','6','1','2','3','.','0','⌫'].forEach(k=>scBtn($('scPad'),k,()=>{
  if(k==='⌫')scBuf=scBuf.slice(0,-1);
  else if(k==='.'){if(!scBuf.includes('.'))scBuf=(scBuf||'0')+'.'}
  else{const n=scBuf==='0'?k:scBuf+k;if(/^\d{0,4}(\.\d?)?$/.test(n))scBuf=n}
  scSync()}));
-$('bScore').onclick=()=>{scOrigin='s-end';$('scTitle').textContent='自己採点';scGo('quick');show('s-score')};
+$('bScore').onclick=()=>{scOrigin='s-end';$('scTitle').textContent='Self-grading';scGo('quick');show('s-score')};
 $('scBack').onclick=()=>{scGo('quick');show(scOrigin)};
 $('scLeft').onclick=()=>{if(scView!=='result'){scGo('quick');return}if(!scArm){scArm=true;scSync();return}scLog=[];scGo('quick')};
 $('scRight').onclick=()=>{if(scView==='quick'){scGo('result');return}if(scView==='result'){scGo('quick');return}
  const n=Number(scBuf);
- if(scView==='full'){if(scBuf){if(!(n>0)){toast('値を入力してください');return}ui.scFull=n;uiSave()}scGo('quick');return}
- if(!(n>0)){toast('値を入力してください');return}scView='quick';scBuf='';scPush(n)};
+ if(scView==='full'){if(scBuf){if(!(n>0)){toast('Enter a value');return}ui.scFull=n;uiSave()}scGo('quick');return}
+ if(!(n>0)){toast('Enter a value');return}scView='quick';scBuf='';scPush(n)};
 
-$('bCalc').onclick=()=>{scClear();scOrigin='s-home';$('scTitle').textContent='電卓';scGo('quick');show('s-score')};
+$('bCalc').onclick=()=>{scClear();scOrigin='s-home';$('scTitle').textContent='Calculator';scGo('quick');show('s-score')};
 function cleanTimer(t){if(t&&['e1','e2','e3'].includes(t.alarm))t.alarm='bell';return t}
 setupOptionRows();load();timers.forEach(cleanTimer);if(['e1','e2','e3'].includes(set.sound))set.sound='bell';save();if(!set.v4){set.sound='bell';delete set.voice;set.alarm=set.alarm!==false;set.v4=1;save()}try{Object.assign(ui,JSON.parse(localStorage.getItem('secta.o'))||{})}catch(e){}delete ui.egg;delete ui.scMode;uiSave();if(!Array.isArray(ui.custom))ui.custom=[];uiSync();render();bgLoad();restore();
 </script>
